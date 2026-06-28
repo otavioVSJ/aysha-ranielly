@@ -61,7 +61,7 @@ const io = new IntersectionObserver(es=>{
       railBtns.forEach((b,j)=> b.setAttribute('aria-current', j===i?'true':'false'));
     }
   });
-},{threshold:.55});
+},{threshold: window.innerWidth < 768 ? 0.15 : 0.55});
 slides.forEach(s=>io.observe(s));
 
 function current(){
